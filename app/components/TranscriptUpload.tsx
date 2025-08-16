@@ -68,39 +68,60 @@ export default function TranscriptUpload({ transcript, setTranscript }: Transcri
 
       <CardContent className="space-y-6">
         {!transcript ? (
-          <motion.div
-            className={`border-2 border-dashed rounded-2xl p-8 text-center transition-all duration-200 ${
-              dragActive 
-                ? 'border-blue-500 bg-blue-50' 
-                : 'border-gray-300 hover:border-gray-400'
-            }`}
-            onDragEnter={handleDrag}
-            onDragLeave={handleDrag}
-            onDragOver={handleDrag}
-            onDrop={handleDrop}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            <input
-              type="file"
-              accept=".txt"
-              onChange={(e) => {
-                const file = e.target.files?.[0]
-                if (file) handleFileUpload(file)
-              }}
-              className="hidden"
-              id="file-upload"
-            />
-            
-            <FileUp className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-            <label
-              htmlFor="file-upload"
-              className="cursor-pointer text-blue-600 font-medium hover:text-blue-700 text-lg"
+          <div className="space-y-4">
+            <motion.div
+              className={`border-2 border-dashed rounded-2xl p-8 text-center transition-all duration-200 ${
+                dragActive 
+                  ? 'border-blue-500 bg-blue-50' 
+                  : 'border-gray-300 hover:border-gray-400'
+              }`}
+              onDragEnter={handleDrag}
+              onDragLeave={handleDrag}
+              onDragOver={handleDrag}
+              onDrop={handleDrop}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
-              Click to upload .txt file
-            </label>
-            <p className="text-gray-600 mt-2">or drag and drop here</p>
-          </motion.div>
+              <input
+                type="file"
+                accept=".txt"
+                onChange={(e) => {
+                  const file = e.target.files?.[0]
+                  if (file) handleFileUpload(file)
+                }}
+                className="hidden"
+                id="file-upload"
+              />
+              
+              <FileUp className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+              <label
+                htmlFor="file-upload"
+                className="cursor-pointer text-blue-600 font-medium hover:text-blue-700 text-lg"
+              >
+                Click to upload .txt file
+              </label>
+              <p className="text-gray-600 mt-2">or drag and drop here</p>
+            </motion.div>
+            
+            <div className="text-center">
+              <p className="text-sm text-gray-500 mb-2">Want to try it out?</p>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  fetch('/sample-transcript.txt')
+                    .then(response => response.text())
+                    .then(text => {
+                      setTranscript(text)
+                      toast.success('Sample transcript loaded!')
+                    })
+                    .catch(() => toast.error('Failed to load sample'))
+                }}
+              >
+                Load Sample Transcript
+              </Button>
+            </div>
+          </div>
         ) : (
           <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
             <div className="flex items-center justify-between">
