@@ -48,6 +48,7 @@ export default function SummaryGenerator({ transcript, summary, setSummary }: Su
 
       const data = await response.json()
       setSummary(data.summary)
+      setPreviewMode(true)
       toast.success('Summary generated successfully!')
     } catch (error) {
       console.error('Error:', error)
